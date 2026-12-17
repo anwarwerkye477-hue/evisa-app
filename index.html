@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Application - EVISA-APP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Track Your Application</h1>
+    <p class="subtitle">EVISA-APP — Local Demo Project</p>
+
+    <form id="trackForm">
+      <div class="field">
+        <label for="appNumber">Visa Application Number (*)</label>
+        <input type="text" id="appNumber" placeholder="e.g. 100067186633" required />
+      </div>
+
+      <div class="field">
+        <label for="docNumber">Travel Document Number (*)</label>
+        <input type="text" id="docNumber" placeholder="e.g. E00503715" required />
+      </div>
+
+      <div class="field">
+        <label for="nationality">Document's Nationality (*)</label>
+        <select id="nationality" required>
+          <option value="">-- Select Nationality --</option>
+          <option value="ETH">ETHIOPIA</option>
+          <option value="OMN">OMAN</option>
+          <option value="KEN">KENYA</option>
+        </select>
+      </div>
+
+      <div class="field captcha-box">
+        <span id="captchaCode" class="captcha-code">0213</span>
+        <button type="button" id="refreshCaptcha">↻</button>
+        <input type="text" id="captchaInput" placeholder="Enter code" maxlength="4" required />
+      </div>
+
+      <div class="actions">
+        <button type="reset" class="btn-clear">Clear</button>
+        <button type="submit" class="btn-search">Search</button>
+      </div>
+    </form>
+
+    <div id="resultBox"></div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
